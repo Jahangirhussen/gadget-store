@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>iPhone - Apple - Apple Gadgets BD</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="header-placeholder"></div>
+
+<section class="ap-hero">
+  <img src="https://picsum.photos/seed/iphonehero/1400/320" alt="iPhone Banner">
+  <div class="ap-hero-content">
+    <h1>iPhone</h1>
+    <p>The latest and classic iPhone models, all genuine with official warranty.</p>
+    <a href="#ap-catalog" class="slide-cta">Shop Now</a>
+  </div>
+</section>
+
+<div class="ap-breadcrumb">
+  <a href="index.html">Home</a> <span>&gt;</span> <a href="brand-apple.html">Apple</a> <span>&gt;</span> <span class="ap-current">iPhone</span>
+</div>
+
+<section class="ap-brand-info">
+  <h2>iPhone</h2>
+  <p>This is a dedicated Subcategory page - it shows only iPhone products (not iPad, MacBook or any other Apple subcategory), with filters specific to phones: Storage, Color and Warranty.</p>
+  <span class="ap-count" id="subCount">Loading...</span>
+</section>
+
+<section class="ap-catalog" id="ap-catalog">
+  <aside class="ap-sidebar" id="apSidebar">
+   <div class="ap-sidebar-scroll">
+
+    <div class="ap-acc" data-scroll="false">
+      <button class="ap-acc-head"><span>Price</span><span class="ap-acc-arrow">▾</span></button>
+      <div class="ap-acc-body">
+        <div class="ap-price-range">
+          <input type="number" class="ap-price-input" id="ipMinPrice" placeholder="Min Price">
+          <span>-</span>
+          <input type="number" class="ap-price-input" id="ipMaxPrice" placeholder="Max Price">
+        </div>
+        <input type="range" class="ap-price-slider" id="ipPriceSlider" min="0" max="160000" step="2000">
+      </div>
+    </div>
+
+    <div class="ap-acc" data-scroll="false" data-filter="storage">
+      <button class="ap-acc-head"><span>Storage</span><span class="ap-acc-arrow">▾</span></button>
+      <div class="ap-acc-body">
+        <label><input type="checkbox" value="128GB"> 128GB</label>
+        <label><input type="checkbox" value="256GB"> 256GB</label>
+      </div>
+    </div>
+
+    <div class="ap-acc" data-scroll="false" data-filter="color">
+      <button class="ap-acc-head"><span>Color</span><span class="ap-acc-arrow">▾</span></button>
+      <div class="ap-acc-body">
+        <label><input type="checkbox" value="Titanium"> Titanium</label>
+        <label><input type="checkbox" value="Black"> Black</label>
+        <label><input type="checkbox" value="Blue"> Blue</label>
+        <label><input type="checkbox" value="White"> White</label>
+      </div>
+    </div>
+
+    <div class="ap-acc" data-scroll="false" data-filter="warranty">
+      <button class="ap-acc-head"><span>Warranty</span><span class="ap-acc-arrow">▾</span></button>
+      <div class="ap-acc-body">
+        <label><input type="checkbox" value="1 Year"> 1 Year</label>
+      </div>
+    </div>
+
+    <div class="ap-acc" data-scroll="false">
+      <button class="ap-acc-head"><span>Availability</span><span class="ap-acc-arrow">▾</span></button>
+      <div class="ap-acc-body">
+        <label><input type="checkbox"> In Stock</label>
+        <label><input type="checkbox"> Pre Order</label>
+      </div>
+    </div>
+
+    <div class="ap-acc" data-scroll="false">
+      <button class="ap-acc-head"><span>Discount</span><span class="ap-acc-arrow">▾</span></button>
+      <div class="ap-acc-body">
+        <label><input type="checkbox"> On Sale</label>
+      </div>
+    </div>
+
+   </div>
+   <div class="ap-sidebar-actions">
+     <button class="ap-reset-btn" id="apReset">Reset</button>
+     <button class="ap-apply-btn" id="apApply">Apply Filters</button>
+   </div>
+  </aside>
+
+  <div class="ap-main">
+   <div class="ap-main-scroll">
+    <div class="ap-toolbar">
+      <button class="ap-filter-toggle" id="apFilterToggle">Filters</button>
+      <span class="ap-result-count">Showing all products</span>
+      <select class="ap-sort" id="apSort">
+        <option value="popularity">Sort by: Popularity</option>
+        <option value="low-high">Price: Low to High</option>
+        <option value="high-low">Price: High to Low</option>
+      </select>
+    </div>
+
+    <div class="ap-grid" id="subGrid"></div>
+   </div>
+  </div>
+</section>
+
+<section class="ap-seo">
+  <h2>Buy iPhone in Bangladesh</h2>
+  <p>All iPhone models listed here come from the same Apple product data used on the Apple brand page, so stock and pricing always match. Every unit is genuine with official warranty and EMI facility.</p>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="layout.js"></script>
+<script>loadLayout();</script>
+<script src="products-data.js"></script>
+<script src="brand-engine.js"></script>
+<script>
+(function(){
+  var BRAND = "Apple";
+  var SUBCATEGORY = "iPhone";
+  var all = window.PRODUCTS.filter(function(p){ return p.brand === BRAND && p.subcategory === SUBCATEGORY; });
+  var grid = document.getElementById('subGrid');
+  var countEl = document.getElementById('subCount');
+  countEl.textContent = all.length + " Products";
+
+  bxRenderGrid(grid, all);
+  bxBindCommonAccordionAndSearch();
+  bxBindSort(grid);
+  var refs = bxBindSidebarDrawer();
+
+  function applyFilters(){
+    var storageChecked = Array.prototype.map.call(
+      document.querySelectorAll('.ap-acc[data-filter="storage"] input:checked'), function(cb){ return cb.value; });
+    var colorChecked = Array.prototype.map.call(
+      document.querySelectorAll('.ap-acc[data-filter="color"] input:checked'), function(cb){ return cb.value; });
+    var minP = parseFloat(document.getElementById('ipMinPrice').value) || 0;
+    var maxP = parseFloat(document.getElementById('ipMaxPrice').value) || Infinity;
+
+    var filtered = all.filter(function(p){
+      if (storageChecked.length && storageChecked.indexOf(p.storage) === -1) return false;
+      if (colorChecked.length && colorChecked.indexOf(p.color) === -1) return false;
+      if (p.price < minP || p.price > maxP) return false;
+      return true;
+    });
+    bxRenderGrid(grid, filtered);
+    bxBindSort(grid);
+  }
+
+  document.querySelectorAll('.ap-acc[data-filter] input[type=checkbox]').forEach(function(cb){
+    cb.addEventListener('change', applyFilters);
+  });
+  document.getElementById('ipMinPrice').addEventListener('input', applyFilters);
+  document.getElementById('ipMaxPrice').addEventListener('input', applyFilters);
+  document.getElementById('ipPriceSlider').addEventListener('input', function(){
+    document.getElementById('ipMaxPrice').value = this.value;
+    applyFilters();
+  });
+
+  if (refs.resetBtn) refs.resetBtn.addEventListener('click', function(){
+    document.querySelectorAll('#apSidebar input[type=checkbox]').forEach(function(cb){ cb.checked = false; });
+    document.getElementById('ipMinPrice').value = '';
+    document.getElementById('ipMaxPrice').value = '';
+    document.getElementById('ipPriceSlider').value = 0;
+    bxRenderGrid(grid, all);
+    bxBindSort(grid);
+  });
+})();
+</script>
+</body>
+</html>

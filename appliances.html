@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Appliances - Apple Gadgets BD</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="header-placeholder"></div>
+
+<section class="ap-hero">
+  <img src="https://picsum.photos/seed/appliancehero/1400/320" alt="Appliances Banner">
+  <div class="ap-hero-content">
+    <h1>Home &amp; Kitchen Appliances</h1>
+    <p>AC, Refrigerator, Washing Machine, TV, Vacuum Cleaner &amp; more from Samsung, Xiaomi and Sony.</p>
+    <a href="#ap-catalog" class="slide-cta">Shop Now</a>
+  </div>
+</section>
+
+<div class="ap-breadcrumb">
+  <a href="index.html">Home</a> <span>&gt;</span> <span class="ap-current">Appliances</span>
+</div>
+
+<section class="ap-brand-info">
+  <h2>Appliances</h2>
+  <p>This is the main Appliances landing page - it shows every appliance from every brand we carry. Use the filter to narrow by brand or product type, or jump straight to a brand's dedicated appliances page below.</p>
+  <span class="ap-count" id="appCount">Loading...</span>
+</section>
+
+<section class="legal-page" style="padding-top:0;padding-bottom:40px;">
+  <div class="brand-grid" style="grid-template-columns:repeat(3,1fr);max-width:700px;margin:0 auto;">
+    <a href="appliance-samsung.html" class="brand-card"><span class="brand-icon">📱</span><h3>Samsung</h3></a>
+    <a href="appliance-xiaomi.html" class="brand-card"><span class="brand-icon">📲</span><h3>Xiaomi</h3></a>
+    <a href="appliance-sony.html" class="brand-card"><span class="brand-icon">🎧</span><h3>Sony</h3></a>
+  </div>
+</section>
+
+<section class="ap-catalog" id="ap-catalog">
+  <aside class="ap-sidebar" id="apSidebar">
+   <div class="ap-sidebar-scroll">
+
+    <div class="ap-acc" data-scroll="false">
+      <button class="ap-acc-head"><span>Price</span><span class="ap-acc-arrow">▾</span></button>
+      <div class="ap-acc-body">
+        <div class="ap-price-range">
+          <input type="number" class="ap-price-input" id="apMinPrice" placeholder="Min Price">
+          <span>-</span>
+          <input type="number" class="ap-price-input" id="apMaxPrice" placeholder="Max Price">
+        </div>
+        <input type="range" class="ap-price-slider" id="apPriceSlider" min="0" max="100000" step="1000">
+      </div>
+    </div>
+
+    <div class="ap-acc" data-scroll="false" data-filter="brand">
+      <button class="ap-acc-head"><span>Brand</span><span class="ap-acc-arrow">▾</span></button>
+      <div class="ap-acc-body">
+        <label><input type="checkbox" value="Samsung"> Samsung</label>
+        <label><input type="checkbox" value="Xiaomi"> Xiaomi</label>
+        <label><input type="checkbox" value="Sony"> Sony</label>
+      </div>
+    </div>
+
+    <div class="ap-acc" data-scroll="true" data-filter="siteSubcategory">
+      <button class="ap-acc-head"><span>Product Type</span><span class="ap-acc-arrow">▾</span></button>
+      <div class="ap-acc-body">
+        <input type="text" class="ap-search" placeholder="Search Product Type">
+        <div class="ap-scroll-list" id="typeList"></div>
+      </div>
+    </div>
+
+    <div class="ap-acc" data-scroll="false" data-filter="color">
+      <button class="ap-acc-head"><span>Color</span><span class="ap-acc-arrow">▾</span></button>
+      <div class="ap-acc-body" id="colorList"></div>
+    </div>
+
+    <div class="ap-acc" data-scroll="false">
+      <button class="ap-acc-head"><span>Warranty</span><span class="ap-acc-arrow">▾</span></button>
+      <div class="ap-acc-body">
+        <label><input type="checkbox"> 1 Year</label>
+        <label><input type="checkbox"> 10 Years Compressor</label>
+      </div>
+    </div>
+
+    <div class="ap-acc" data-scroll="false">
+      <button class="ap-acc-head"><span>Availability</span><span class="ap-acc-arrow">▾</span></button>
+      <div class="ap-acc-body">
+        <label><input type="checkbox"> In Stock</label>
+        <label><input type="checkbox"> Pre Order</label>
+      </div>
+    </div>
+
+    <div class="ap-acc" data-scroll="false">
+      <button class="ap-acc-head"><span>Discount</span><span class="ap-acc-arrow">▾</span></button>
+      <div class="ap-acc-body">
+        <label><input type="checkbox"> On Sale</label>
+      </div>
+    </div>
+
+   </div>
+   <div class="ap-sidebar-actions">
+     <button class="ap-reset-btn" id="apReset">Reset</button>
+     <button class="ap-apply-btn" id="apApply">Apply Filters</button>
+   </div>
+  </aside>
+
+  <div class="ap-main">
+   <div class="ap-main-scroll">
+    <div class="ap-toolbar">
+      <button class="ap-filter-toggle" id="apFilterToggle">Filters</button>
+      <span class="ap-result-count">Showing all products</span>
+      <select class="ap-sort" id="apSort">
+        <option value="popularity">Sort by: Popularity</option>
+        <option value="low-high">Price: Low to High</option>
+        <option value="high-low">Price: High to Low</option>
+      </select>
+    </div>
+
+    <div class="ap-grid" id="appGrid"></div>
+   </div>
+  </div>
+</section>
+
+<section class="ap-seo">
+  <h2>Buy Home Appliances in Bangladesh</h2>
+  <p>Apple Gadgets BD offers Air Conditioners, Refrigerators, Washing Machines, TVs, Vacuum Cleaners and Air Purifiers from Samsung, Xiaomi and Sony, with official warranty. This page and every brand's dedicated appliances page read from the same shared product data, so prices and stock stay consistent everywhere.</p>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="layout.js"></script>
+<script>loadLayout();</script>
+<script src="products-data.js"></script>
+<script src="brand-engine.js"></script>
+<script>
+(function(){
+  var all = window.PRODUCTS.filter(function(p){ return p.siteCategory === "Appliances"; });
+  var grid = document.getElementById('appGrid');
+  var countEl = document.getElementById('appCount');
+  countEl.textContent = all.length + " Products";
+
+  bxRenderCheckboxGroup(document.getElementById('typeList'), bxUnique(all, 'siteSubcategory'));
+  bxRenderCheckboxGroup(document.getElementById('colorList'), bxUnique(all, 'color'));
+
+  bxRenderGrid(grid, all);
+  bxBindCommonAccordionAndSearch();
+  bxBindSort(grid);
+  var refs = bxBindSidebarDrawer();
+
+  function applyFilters(){
+    var brandChecked = Array.prototype.map.call(
+      document.querySelectorAll('.ap-acc[data-filter="brand"] input:checked'), function(cb){ return cb.value; });
+    var typeChecked = Array.prototype.map.call(
+      document.querySelectorAll('.ap-acc[data-filter="siteSubcategory"] input:checked'), function(cb){ return cb.value; });
+    var colorChecked = Array.prototype.map.call(
+      document.querySelectorAll('.ap-acc[data-filter="color"] input:checked'), function(cb){ return cb.value; });
+    var minP = parseFloat(document.getElementById('apMinPrice').value) || 0;
+    var maxP = parseFloat(document.getElementById('apMaxPrice').value) || Infinity;
+
+    var filtered = all.filter(function(p){
+      if (brandChecked.length && brandChecked.indexOf(p.brand) === -1) return false;
+      if (typeChecked.length && typeChecked.indexOf(p.siteSubcategory) === -1) return false;
+      if (colorChecked.length && colorChecked.indexOf(p.color) === -1) return false;
+      if (p.price < minP || p.price > maxP) return false;
+      return true;
+    });
+    bxRenderGrid(grid, filtered);
+    bxBindSort(grid);
+  }
+
+  document.addEventListener('change', function(e){
+    if (e.target.closest('.ap-acc[data-filter]')) applyFilters();
+  });
+  document.getElementById('apMinPrice').addEventListener('input', applyFilters);
+  document.getElementById('apMaxPrice').addEventListener('input', applyFilters);
+  document.getElementById('apPriceSlider').addEventListener('input', function(){
+    document.getElementById('apMaxPrice').value = this.value;
+    applyFilters();
+  });
+
+  if (refs.resetBtn) refs.resetBtn.addEventListener('click', function(){
+    document.querySelectorAll('#apSidebar input[type=checkbox]').forEach(function(cb){ cb.checked = false; });
+    document.getElementById('apMinPrice').value = '';
+    document.getElementById('apMaxPrice').value = '';
+    document.getElementById('apPriceSlider').value = 0;
+    bxRenderGrid(grid, all);
+    bxBindSort(grid);
+  });
+})();
+</script>
+</body>
+</html>

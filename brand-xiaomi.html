@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Xiaomi - All Products - Apple Gadgets BD</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="header-placeholder"></div>
+
+<section class="ap-hero">
+  <img src="https://picsum.photos/seed/brandxiaomihero/1400/320" alt="Xiaomi Brand Banner">
+  <div class="ap-hero-content">
+    <h1>Xiaomi</h1>
+    <p>Redmi and Xiaomi phones plus Xiaomi Pad tablets.</p>
+    <a href="#ap-catalog" class="slide-cta">Shop Now</a>
+  </div>
+</section>
+
+<div class="ap-breadcrumb">
+  <a href="index.html">Home</a> <span>&gt;</span> <span class="ap-current">Xiaomi</span>
+</div>
+
+<section class="ap-brand-info">
+  <h2>Xiaomi</h2>
+  <p>This is the Xiaomi brand landing page - it shows products from every Xiaomi subcategory on one page. Use the filter below to narrow down by category or subcategory.</p>
+  <span class="ap-count" id="brandCount">Loading...</span>
+</section>
+
+<section class="ap-catalog" id="ap-catalog">
+  <aside class="ap-sidebar" id="apSidebar">
+   <div class="ap-sidebar-scroll">
+
+    <div class="ap-acc" data-scroll="false">
+      <button class="ap-acc-head"><span>Price</span><span class="ap-acc-arrow">▾</span></button>
+      <div class="ap-acc-body">
+        <div class="ap-price-range">
+          <input type="number" class="ap-price-input" id="brMinPrice" placeholder="Min Price">
+          <span>-</span>
+          <input type="number" class="ap-price-input" id="brMaxPrice" placeholder="Max Price">
+        </div>
+        <input type="range" class="ap-price-slider" id="brPriceSlider" min="0" max="160000" step="1000">
+      </div>
+    </div>
+
+    <div class="ap-acc" data-scroll="false" data-filter="category">
+      <button class="ap-acc-head"><span>Category</span><span class="ap-acc-arrow">▾</span></button>
+      <div class="ap-acc-body">
+        <label><input type="checkbox" value="Phones"> Phones</label>
+        <label><input type="checkbox" value="Tablets"> Tablets</label>
+        <label><input type="checkbox" value="Wearables"> Wearables</label>
+        <label><input type="checkbox" value="Audio"> Audio</label>
+        <label><input type="checkbox" value="TV & Display"> TV &amp; Display</label>
+        <label><input type="checkbox" value="Smart Living"> Smart Living</label>
+        <label><input type="checkbox" value="Accessories"> Accessories</label>
+      </div>
+    </div>
+
+    <div class="ap-acc" data-scroll="true" data-filter="subcategory">
+      <button class="ap-acc-head"><span>Subcategory</span><span class="ap-acc-arrow">▾</span></button>
+      <div class="ap-acc-body">
+        <input type="text" class="ap-search" placeholder="Search Subcategory">
+        <div class="ap-scroll-list">
+        <label><input type="checkbox" value="Xiaomi Series"> Xiaomi Series</label>
+        <label><input type="checkbox" value="Redmi Series"> Redmi Series</label>
+        <label><input type="checkbox" value="POCO Series"> POCO Series</label>
+        <label><input type="checkbox" value="Xiaomi MIX Series"> Xiaomi MIX Series</label>
+        <label><input type="checkbox" value="Xiaomi Civi Series"> Xiaomi Civi Series</label>
+        <label><input type="checkbox" value="Xiaomi Pad"> Xiaomi Pad</label>
+        <label><input type="checkbox" value="Redmi Watch"> Redmi Watch</label>
+        <label><input type="checkbox" value="Xiaomi Watch"> Xiaomi Watch</label>
+        <label><input type="checkbox" value="Smart Band"> Smart Band</label>
+        <label><input type="checkbox" value="Redmi Buds"> Redmi Buds</label>
+        <label><input type="checkbox" value="Xiaomi Buds"> Xiaomi Buds</label>
+        <label><input type="checkbox" value="Bluetooth Speakers"> Bluetooth Speakers</label>
+        <label><input type="checkbox" value="Xiaomi TV"> Xiaomi TV</label>
+        <label><input type="checkbox" value="TV Box"> TV Box</label>
+        <label><input type="checkbox" value="TV Stick"> TV Stick</label>
+        <label><input type="checkbox" value="Monitors"> Monitors</label>
+        <label><input type="checkbox" value="Electric Scooter"> Electric Scooter</label>
+        <label><input type="checkbox" value="Smart Vacuum"> Smart Vacuum</label>
+        <label><input type="checkbox" value="Air Purifier"> Air Purifier</label>
+        <label><input type="checkbox" value="Robot Vacuum"> Robot Vacuum</label>
+        <label><input type="checkbox" value="Smart Fan"> Smart Fan</label>
+        <label><input type="checkbox" value="Smart Lighting"> Smart Lighting</label>
+        <label><input type="checkbox" value="Security Camera"> Security Camera</label>
+        <label><input type="checkbox" value="Smart Home Devices"> Smart Home Devices</label>
+        <label><input type="checkbox" value="Power Banks"> Power Banks</label>
+        <label><input type="checkbox" value="Chargers"> Chargers</label>
+        <label><input type="checkbox" value="Wireless Chargers"> Wireless Chargers</label>
+        <label><input type="checkbox" value="USB Cables"> USB Cables</label>
+        <label><input type="checkbox" value="Cases & Covers"> Cases &amp; Covers</label>
+        <label><input type="checkbox" value="Screen Protectors"> Screen Protectors</label>
+        <label><input type="checkbox" value="Accessories"> Accessories</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="ap-acc" data-scroll="false">
+      <button class="ap-acc-head"><span>Warranty</span><span class="ap-acc-arrow">▾</span></button>
+      <div class="ap-acc-body">
+        <label><input type="checkbox"> 1 Year</label>
+      </div>
+    </div>
+
+    <div class="ap-acc" data-scroll="false">
+      <button class="ap-acc-head"><span>Availability</span><span class="ap-acc-arrow">▾</span></button>
+      <div class="ap-acc-body">
+        <label><input type="checkbox"> In Stock</label>
+        <label><input type="checkbox"> Pre Order</label>
+      </div>
+    </div>
+
+    <div class="ap-acc" data-scroll="false">
+      <button class="ap-acc-head"><span>Discount</span><span class="ap-acc-arrow">▾</span></button>
+      <div class="ap-acc-body">
+        <label><input type="checkbox"> On Sale</label>
+      </div>
+    </div>
+
+   </div>
+   <div class="ap-sidebar-actions">
+     <button class="ap-reset-btn" id="apReset">Reset</button>
+     <button class="ap-apply-btn" id="apApply">Apply Filters</button>
+   </div>
+  </aside>
+
+  <div class="ap-main">
+   <div class="ap-main-scroll">
+    <div class="ap-toolbar">
+      <button class="ap-filter-toggle" id="apFilterToggle">Filters</button>
+      <span class="ap-result-count">Showing all products</span>
+      <select class="ap-sort" id="apSort">
+        <option value="popularity">Sort by: Popularity</option>
+        <option value="low-high">Price: Low to High</option>
+        <option value="high-low">Price: High to Low</option>
+      </select>
+    </div>
+
+    <div class="ap-grid" id="brandGrid"></div>
+   </div>
+  </div>
+</section>
+
+<section class="ap-seo">
+  <h2>About Xiaomi at Apple Gadgets BD</h2>
+  <p>Every Xiaomi product listed here is 100% genuine with official warranty and EMI facility. This page reads from the same shared product data used across the site, so prices and stock stay consistent everywhere.</p>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="layout.js"></script>
+<script>loadLayout();</script>
+<script src="products-data.js"></script>
+<script src="brand-engine.js"></script>
+<script>
+(function(){
+  var BRAND = "Xiaomi";
+  var all = window.PRODUCTS.filter(function(p){ return p.brand === BRAND; });
+  var grid = document.getElementById('brandGrid');
+  var countEl = document.getElementById('brandCount');
+  countEl.textContent = all.length + " Products";
+
+  bxRenderGrid(grid, all);
+  bxBindCommonAccordionAndSearch();
+  bxBindSort(grid);
+  var refs = bxBindSidebarDrawer();
+
+  function applyFilters(){
+    var catChecked = Array.prototype.map.call(
+      document.querySelectorAll('.ap-acc[data-filter="category"] input:checked'), function(cb){ return cb.value; });
+    var subChecked = Array.prototype.map.call(
+      document.querySelectorAll('.ap-acc[data-filter="subcategory"] input:checked'), function(cb){ return cb.value; });
+    var minP = parseFloat(document.getElementById('brMinPrice').value) || 0;
+    var maxP = parseFloat(document.getElementById('brMaxPrice').value) || Infinity;
+
+    var filtered = all.filter(function(p){
+      if (catChecked.length && catChecked.indexOf(p.category) === -1) return false;
+      if (subChecked.length && subChecked.indexOf(p.subcategory) === -1) return false;
+      if (p.price < minP || p.price > maxP) return false;
+      return true;
+    });
+    bxRenderGrid(grid, filtered);
+    bxBindSort(grid);
+  }
+
+  document.querySelectorAll('.ap-acc[data-filter] input[type=checkbox]').forEach(function(cb){
+    cb.addEventListener('change', applyFilters);
+  });
+  document.getElementById('brMinPrice').addEventListener('input', applyFilters);
+  document.getElementById('brMaxPrice').addEventListener('input', applyFilters);
+  document.getElementById('brPriceSlider').addEventListener('input', function(){
+    document.getElementById('brMaxPrice').value = this.value;
+    applyFilters();
+  });
+
+  if (refs.resetBtn) refs.resetBtn.addEventListener('click', function(){
+    document.querySelectorAll('#apSidebar input[type=checkbox]').forEach(function(cb){ cb.checked = false; });
+    document.getElementById('brMinPrice').value = '';
+    document.getElementById('brMaxPrice').value = '';
+    document.getElementById('brPriceSlider').value = 0;
+    bxRenderGrid(grid, all);
+    bxBindSort(grid);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tablets & Accessories - Apple Gadgets BD</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="header-placeholder"></div>
+
+<section class="ap-hero">
+  <img src="https://picsum.photos/seed/tablethero/1400/320" alt="Tablets & Accessories Banner">
+  <div class="ap-hero-content">
+    <h1>Tablets &amp; Accessories</h1>
+    <p>iPad, Galaxy Tab, Xiaomi Pad, Pixel Tablet &amp; accessories - covers, keyboards, styluses and more.</p>
+    <a href="#ap-catalog" class="slide-cta">Shop Now</a>
+  </div>
+</section>
+
+<div class="ap-breadcrumb">
+  <a href="index.html">Home</a> <span>&gt;</span> <span class="ap-current">Tablets & Accessories</span>
+</div>
+
+<section class="ap-brand-info">
+  <h2>Tablets &amp; Accessories</h2>
+  <p>This is the main Tablets &amp; Accessories landing page - it shows every tablet and tablet accessory from every brand we carry. Use the filter to narrow by brand or product type, or jump straight to a brand's dedicated tablet page below.</p>
+  <span class="ap-count" id="tabCount">Loading...</span>
+</section>
+
+<section class="legal-page" style="padding-top:0;padding-bottom:40px;">
+  <div class="brand-grid" style="grid-template-columns:repeat(6,1fr);">
+    <a href="tablet-apple.html" class="brand-card"><span class="brand-icon">🍎</span><h3>iPad</h3></a>
+    <a href="tablet-samsung.html" class="brand-card"><span class="brand-icon">📱</span><h3>Samsung</h3></a>
+    <a href="tablet-xiaomi.html" class="brand-card"><span class="brand-icon">📲</span><h3>Xiaomi</h3></a>
+    <a href="tablet-google.html" class="brand-card"><span class="brand-icon">🔍</span><h3>Google</h3></a>
+    <a href="tablet-oneplus.html" class="brand-card"><span class="brand-icon">1️⃣</span><h3>OnePlus</h3></a>
+    <a href="tablet-honor.html" class="brand-card"><span class="brand-icon">📶</span><h3>Honor</h3></a>
+  </div>
+</section>
+
+<section class="ap-catalog" id="ap-catalog">
+  <aside class="ap-sidebar" id="apSidebar">
+   <div class="ap-sidebar-scroll">
+
+    <div class="ap-acc" data-scroll="false">
+      <button class="ap-acc-head"><span>Price</span><span class="ap-acc-arrow">▾</span></button>
+      <div class="ap-acc-body">
+        <div class="ap-price-range">
+          <input type="number" class="ap-price-input" id="tbMinPrice" placeholder="Min Price">
+          <span>-</span>
+          <input type="number" class="ap-price-input" id="tbMaxPrice" placeholder="Max Price">
+        </div>
+        <input type="range" class="ap-price-slider" id="tbPriceSlider" min="0" max="200000" step="2000">
+      </div>
+    </div>
+
+    <div class="ap-acc" data-scroll="false" data-filter="brand">
+      <button class="ap-acc-head"><span>Brand</span><span class="ap-acc-arrow">▾</span></button>
+      <div class="ap-acc-body">
+        <label><input type="checkbox" value="Apple"> Apple</label>
+        <label><input type="checkbox" value="Samsung"> Samsung</label>
+        <label><input type="checkbox" value="Xiaomi"> Xiaomi</label>
+        <label><input type="checkbox" value="Google"> Google</label>
+        <label><input type="checkbox" value="OnePlus"> OnePlus</label>
+        <label><input type="checkbox" value="Honor"> Honor</label>
+      </div>
+    </div>
+
+    <div class="ap-acc" data-scroll="false" data-filter="category">
+      <button class="ap-acc-head"><span>Product Type</span><span class="ap-acc-arrow">▾</span></button>
+      <div class="ap-acc-body">
+        <label><input type="checkbox" value="Tablets"> Tablet</label>
+        <label><input type="checkbox" value="Tablet Accessories"> Tablet Accessories</label>
+      </div>
+    </div>
+
+    <div class="ap-acc" data-scroll="true" data-filter="subcategory">
+      <button class="ap-acc-head"><span>Model / Accessory Type</span><span class="ap-acc-arrow">▾</span></button>
+      <div class="ap-acc-body">
+        <input type="text" class="ap-search" placeholder="Search">
+        <div class="ap-scroll-list" id="subList"></div>
+      </div>
+    </div>
+
+    <div class="ap-acc" data-scroll="false">
+      <button class="ap-acc-head"><span>Warranty</span><span class="ap-acc-arrow">▾</span></button>
+      <div class="ap-acc-body">
+        <label><input type="checkbox"> 1 Year</label>
+        <label><input type="checkbox"> 6 Months</label>
+      </div>
+    </div>
+
+    <div class="ap-acc" data-scroll="false">
+      <button class="ap-acc-head"><span>Availability</span><span class="ap-acc-arrow">▾</span></button>
+      <div class="ap-acc-body">
+        <label><input type="checkbox"> In Stock</label>
+        <label><input type="checkbox"> Pre Order</label>
+      </div>
+    </div>
+
+    <div class="ap-acc" data-scroll="false">
+      <button class="ap-acc-head"><span>Discount</span><span class="ap-acc-arrow">▾</span></button>
+      <div class="ap-acc-body">
+        <label><input type="checkbox"> On Sale</label>
+      </div>
+    </div>
+
+   </div>
+   <div class="ap-sidebar-actions">
+     <button class="ap-reset-btn" id="apReset">Reset</button>
+     <button class="ap-apply-btn" id="apApply">Apply Filters</button>
+   </div>
+  </aside>
+
+  <div class="ap-main">
+   <div class="ap-main-scroll">
+    <div class="ap-toolbar">
+      <button class="ap-filter-toggle" id="apFilterToggle">Filters</button>
+      <span class="ap-result-count">Showing all products</span>
+      <select class="ap-sort" id="apSort">
+        <option value="popularity">Sort by: Popularity</option>
+        <option value="low-high">Price: Low to High</option>
+        <option value="high-low">Price: High to Low</option>
+      </select>
+    </div>
+
+    <div class="ap-grid" id="tabGrid"></div>
+   </div>
+  </div>
+</section>
+
+<section class="ap-seo">
+  <h2>Buy Tablets &amp; Accessories in Bangladesh</h2>
+  <p>Apple Gadgets BD offers iPad, Galaxy Tab, Xiaomi Pad, Pixel Tablet, Honor Pad and OnePlus Pad, plus covers, keyboard cases, stylus pens and screen protectors, all genuine with official warranty. This page and every brand's dedicated tablet page read from the same shared product data, so prices and stock stay consistent everywhere.</p>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="layout.js"></script>
+<script>loadLayout();</script>
+<script src="products-data.js"></script>
+<script src="brand-engine.js"></script>
+<script>
+(function(){
+  var all = window.PRODUCTS.filter(function(p){ return p.category === "Tablets" || p.category === "Tablet Accessories"; });
+  var grid = document.getElementById('tabGrid');
+  var countEl = document.getElementById('tabCount');
+  countEl.textContent = all.length + " Products";
+
+  bxRenderCheckboxGroup(document.getElementById('subList'), bxUnique(all, 'subcategory'));
+
+  bxRenderGrid(grid, all);
+  bxBindCommonAccordionAndSearch();
+  bxBindSort(grid);
+  var refs = bxBindSidebarDrawer();
+
+  function applyFilters(){
+    var brandChecked = Array.prototype.map.call(
+      document.querySelectorAll('.ap-acc[data-filter="brand"] input:checked'), function(cb){ return cb.value; });
+    var catChecked = Array.prototype.map.call(
+      document.querySelectorAll('.ap-acc[data-filter="category"] input:checked'), function(cb){ return cb.value; });
+    var subChecked = Array.prototype.map.call(
+      document.querySelectorAll('.ap-acc[data-filter="subcategory"] input:checked'), function(cb){ return cb.value; });
+    var minP = parseFloat(document.getElementById('tbMinPrice').value) || 0;
+    var maxP = parseFloat(document.getElementById('tbMaxPrice').value) || Infinity;
+
+    var filtered = all.filter(function(p){
+      if (brandChecked.length && brandChecked.indexOf(p.brand) === -1) return false;
+      if (catChecked.length && catChecked.indexOf(p.category) === -1) return false;
+      if (subChecked.length && subChecked.indexOf(p.subcategory) === -1) return false;
+      if (p.price < minP || p.price > maxP) return false;
+      return true;
+    });
+    bxRenderGrid(grid, filtered);
+    bxBindSort(grid);
+  }
+
+  document.addEventListener('change', function(e){
+    if (e.target.closest('.ap-acc[data-filter]')) applyFilters();
+  });
+  document.getElementById('tbMinPrice').addEventListener('input', applyFilters);
+  document.getElementById('tbMaxPrice').addEventListener('input', applyFilters);
+  document.getElementById('tbPriceSlider').addEventListener('input', function(){
+    document.getElementById('tbMaxPrice').value = this.value;
+    applyFilters();
+  });
+
+  if (refs.resetBtn) refs.resetBtn.addEventListener('click', function(){
+    document.querySelectorAll('#apSidebar input[type=checkbox]').forEach(function(cb){ cb.checked = false; });
+    document.getElementById('tbMinPrice').value = '';
+    document.getElementById('tbMaxPrice').value = '';
+    document.getElementById('tbPriceSlider').value = 0;
+    bxRenderGrid(grid, all);
+    bxBindSort(grid);
+  });
+})();
+</script>
+</body>
+</html>

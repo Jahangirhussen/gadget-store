@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gadgets & Accessories - Apple Gadgets BD</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="header-placeholder"></div>
+
+<section class="ap-hero">
+  <img src="https://picsum.photos/seed/gadgethero/1400/320" alt="Gadgets & Accessories Banner">
+  <div class="ap-hero-content">
+    <h1>Gadgets &amp; Accessories</h1>
+    <p>Smartwatch, Earbuds, Power Bank, Charger, Keyboard, Mouse &amp; more from every brand we carry.</p>
+    <a href="#ap-catalog" class="slide-cta">Shop Now</a>
+  </div>
+</section>
+
+<div class="ap-breadcrumb">
+  <a href="index.html">Home</a> <span>&gt;</span> <span class="ap-current">Gadgets & Accessories</span>
+</div>
+
+<section class="ap-brand-info">
+  <h2>Gadgets &amp; Accessories</h2>
+  <p>This is the main Gadgets &amp; Accessories landing page - it shows every gadget and accessory from every brand we carry. Use the filter to narrow by brand or product type, or jump straight to a brand's dedicated gadgets page below.</p>
+  <span class="ap-count" id="gdCount">Loading...</span>
+</section>
+
+<section class="legal-page" style="padding-top:0;padding-bottom:40px;">
+  <div class="brand-grid" style="grid-template-columns:repeat(6,1fr);">
+    <a href="gadget-apple.html" class="brand-card"><span class="brand-icon">🍎</span><h3>Apple</h3></a>
+    <a href="gadget-samsung.html" class="brand-card"><span class="brand-icon">📱</span><h3>Samsung</h3></a>
+    <a href="gadget-xiaomi.html" class="brand-card"><span class="brand-icon">📲</span><h3>Xiaomi</h3></a>
+    <a href="gadget-sony.html" class="brand-card"><span class="brand-icon">🎧</span><h3>Sony</h3></a>
+    <a href="gadget-jbl.html" class="brand-card"><span class="brand-icon">🔊</span><h3>JBL</h3></a>
+    <a href="gadget-anker.html" class="brand-card"><span class="brand-icon">🔋</span><h3>Anker</h3></a>
+    <a href="gadget-honor.html" class="brand-card"><span class="brand-icon">📶</span><h3>Honor</h3></a>
+    <a href="gadget-oneplus.html" class="brand-card"><span class="brand-icon">1️⃣</span><h3>OnePlus</h3></a>
+    <a href="gadget-google.html" class="brand-card"><span class="brand-icon">🔍</span><h3>Google</h3></a>
+    <a href="gadget-dell.html" class="brand-card"><span class="brand-icon">💻</span><h3>Dell</h3></a>
+    <a href="gadget-hp.html" class="brand-card"><span class="brand-icon">🖥️</span><h3>HP</h3></a>
+  </div>
+</section>
+
+<section class="ap-catalog" id="ap-catalog">
+  <aside class="ap-sidebar" id="apSidebar">
+   <div class="ap-sidebar-scroll">
+
+    <div class="ap-acc" data-scroll="false">
+      <button class="ap-acc-head"><span>Price</span><span class="ap-acc-arrow">▾</span></button>
+      <div class="ap-acc-body">
+        <div class="ap-price-range">
+          <input type="number" class="ap-price-input" id="gaMinPrice" placeholder="Min Price">
+          <span>-</span>
+          <input type="number" class="ap-price-input" id="gaMaxPrice" placeholder="Max Price">
+        </div>
+        <input type="range" class="ap-price-slider" id="gaPriceSlider" min="0" max="60000" step="500">
+      </div>
+    </div>
+
+    <div class="ap-acc" data-scroll="true" data-filter="brand">
+      <button class="ap-acc-head"><span>Brand</span><span class="ap-acc-arrow">▾</span></button>
+      <div class="ap-acc-body">
+        <input type="text" class="ap-search" placeholder="Search Brand">
+        <div class="ap-scroll-list" id="brandList"></div>
+      </div>
+    </div>
+
+    <div class="ap-acc" data-scroll="true" data-filter="siteSubcategory">
+      <button class="ap-acc-head"><span>Product Type</span><span class="ap-acc-arrow">▾</span></button>
+      <div class="ap-acc-body">
+        <input type="text" class="ap-search" placeholder="Search Product Type">
+        <div class="ap-scroll-list" id="typeList"></div>
+      </div>
+    </div>
+
+    <div class="ap-acc" data-scroll="true" data-filter="color">
+      <button class="ap-acc-head"><span>Color</span><span class="ap-acc-arrow">▾</span></button>
+      <div class="ap-acc-body">
+        <input type="text" class="ap-search" placeholder="Search Color">
+        <div class="ap-scroll-list" id="colorList"></div>
+      </div>
+    </div>
+
+    <div class="ap-acc" data-scroll="false">
+      <button class="ap-acc-head"><span>Warranty</span><span class="ap-acc-arrow">▾</span></button>
+      <div class="ap-acc-body">
+        <label><input type="checkbox" value="6 Months"> 6 Months</label>
+        <label><input type="checkbox" value="1 Year"> 1 Year</label>
+      </div>
+    </div>
+
+    <div class="ap-acc" data-scroll="false">
+      <button class="ap-acc-head"><span>Availability</span><span class="ap-acc-arrow">▾</span></button>
+      <div class="ap-acc-body">
+        <label><input type="checkbox"> In Stock</label>
+        <label><input type="checkbox"> Pre Order</label>
+      </div>
+    </div>
+
+    <div class="ap-acc" data-scroll="false">
+      <button class="ap-acc-head"><span>Discount</span><span class="ap-acc-arrow">▾</span></button>
+      <div class="ap-acc-body">
+        <label><input type="checkbox"> On Sale</label>
+      </div>
+    </div>
+
+   </div>
+   <div class="ap-sidebar-actions">
+     <button class="ap-reset-btn" id="apReset">Reset</button>
+     <button class="ap-apply-btn" id="apApply">Apply Filters</button>
+   </div>
+  </aside>
+
+  <div class="ap-main">
+   <div class="ap-main-scroll">
+    <div class="ap-toolbar">
+      <button class="ap-filter-toggle" id="apFilterToggle">Filters</button>
+      <span class="ap-result-count">Showing all products</span>
+      <select class="ap-sort" id="apSort">
+        <option value="popularity">Sort by: Popularity</option>
+        <option value="low-high">Price: Low to High</option>
+        <option value="high-low">Price: High to Low</option>
+      </select>
+    </div>
+
+    <div class="ap-grid" id="gdGrid"></div>
+   </div>
+  </div>
+</section>
+
+<section class="ap-seo">
+  <h2>Buy Gadgets &amp; Accessories in Bangladesh</h2>
+  <p>Apple Gadgets BD offers Smartwatches, Earbuds, Headphones, Power Banks, Chargers, Cables, Keyboards, Mice and more from Apple, Samsung, Xiaomi, Sony, JBL, Anker, Honor, OnePlus, Google, Dell and HP, with official warranty. This page and every brand's dedicated gadgets page read from the same shared product data, so prices and stock stay consistent everywhere.</p>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="layout.js"></script>
+<script>loadLayout();</script>
+<script src="products-data.js"></script>
+<script src="brand-engine.js"></script>
+<script>
+(function(){
+  var all = window.PRODUCTS.filter(function(p){ return p.siteCategory === "Gadgets & Accessories"; });
+  var grid = document.getElementById('gdGrid');
+  var countEl = document.getElementById('gdCount');
+  countEl.textContent = all.length + " Products";
+
+  bxRenderCheckboxGroup(document.getElementById('brandList'), bxUnique(all, 'brand'));
+  bxRenderCheckboxGroup(document.getElementById('typeList'), bxUnique(all, 'siteSubcategory'));
+  bxRenderCheckboxGroup(document.getElementById('colorList'), bxUnique(all, 'color'));
+
+  bxRenderGrid(grid, all);
+  bxBindCommonAccordionAndSearch();
+  bxBindSort(grid);
+  var refs = bxBindSidebarDrawer();
+
+  function applyFilters(){
+    var brandChecked = Array.prototype.map.call(
+      document.querySelectorAll('.ap-acc[data-filter="brand"] input:checked'), function(cb){ return cb.value; });
+    var typeChecked = Array.prototype.map.call(
+      document.querySelectorAll('.ap-acc[data-filter="siteSubcategory"] input:checked'), function(cb){ return cb.value; });
+    var colorChecked = Array.prototype.map.call(
+      document.querySelectorAll('.ap-acc[data-filter="color"] input:checked'), function(cb){ return cb.value; });
+    var minP = parseFloat(document.getElementById('gaMinPrice').value) || 0;
+    var maxP = parseFloat(document.getElementById('gaMaxPrice').value) || Infinity;
+
+    var filtered = all.filter(function(p){
+      if (brandChecked.length && brandChecked.indexOf(p.brand) === -1) return false;
+      if (typeChecked.length && typeChecked.indexOf(p.siteSubcategory) === -1) return false;
+      if (colorChecked.length && colorChecked.indexOf(p.color) === -1) return false;
+      if (p.price < minP || p.price > maxP) return false;
+      return true;
+    });
+    bxRenderGrid(grid, filtered);
+    bxBindSort(grid);
+  }
+
+  document.addEventListener('change', function(e){
+    if (e.target.closest('.ap-acc[data-filter]')) applyFilters();
+  });
+  document.getElementById('gaMinPrice').addEventListener('input', applyFilters);
+  document.getElementById('gaMaxPrice').addEventListener('input', applyFilters);
+  document.getElementById('gaPriceSlider').addEventListener('input', function(){
+    document.getElementById('gaMaxPrice').value = this.value;
+    applyFilters();
+  });
+
+  if (refs.resetBtn) refs.resetBtn.addEventListener('click', function(){
+    document.querySelectorAll('#apSidebar input[type=checkbox]').forEach(function(cb){ cb.checked = false; });
+    document.getElementById('gaMinPrice').value = '';
+    document.getElementById('gaMaxPrice').value = '';
+    document.getElementById('gaPriceSlider').value = 0;
+    bxRenderGrid(grid, all);
+    bxBindSort(grid);
+  });
+})();
+</script>
+</body>
+</html>

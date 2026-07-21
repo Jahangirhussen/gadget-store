@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Laptops - Apple Gadgets BD</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="header-placeholder"></div>
+
+<section class="ap-hero">
+  <img src="https://picsum.photos/seed/laptophero/1400/320" alt="Laptop Banner">
+  <div class="ap-hero-content">
+    <h1>Laptop Collection</h1>
+    <p>MacBook, XPS, Spectre, OMEN &amp; more - for gaming, business and everyday work.</p>
+    <a href="#ap-catalog" class="slide-cta">Shop Now</a>
+  </div>
+</section>
+
+<div class="ap-breadcrumb">
+  <a href="index.html">Home</a> <span>&gt;</span> <span class="ap-current">Laptops</span>
+</div>
+
+<section class="ap-brand-info">
+  <h2>Laptops</h2>
+  <p>This is the main Laptops landing page - it shows every laptop from every brand we carry. Use the filter to narrow by brand or series, or jump straight to a brand's dedicated laptop page below.</p>
+  <span class="ap-count" id="lapCount">Loading...</span>
+</section>
+
+<section class="legal-page" style="padding-top:0;padding-bottom:40px;">
+  <div class="brand-grid" style="grid-template-columns:repeat(3,1fr);max-width:700px;margin:0 auto;">
+    <a href="laptop-apple.html" class="brand-card"><span class="brand-icon">🍎</span><h3>MacBook</h3></a>
+    <a href="laptop-dell.html" class="brand-card"><span class="brand-icon">💻</span><h3>Dell</h3></a>
+    <a href="laptop-hp.html" class="brand-card"><span class="brand-icon">🖥️</span><h3>HP</h3></a>
+  </div>
+</section>
+
+<section class="ap-catalog" id="ap-catalog">
+  <aside class="ap-sidebar" id="apSidebar">
+   <div class="ap-sidebar-scroll">
+
+    <div class="ap-acc" data-scroll="false">
+      <button class="ap-acc-head"><span>Price</span><span class="ap-acc-arrow">▾</span></button>
+      <div class="ap-acc-body">
+        <div class="ap-price-range">
+          <input type="number" class="ap-price-input" id="lpMinPrice" placeholder="Min Price">
+          <span>-</span>
+          <input type="number" class="ap-price-input" id="lpMaxPrice" placeholder="Max Price">
+        </div>
+        <input type="range" class="ap-price-slider" id="lpPriceSlider" min="0" max="270000" step="2000">
+      </div>
+    </div>
+
+    <div class="ap-acc" data-scroll="false" data-filter="brand">
+      <button class="ap-acc-head"><span>Brand</span><span class="ap-acc-arrow">▾</span></button>
+      <div class="ap-acc-body">
+        <label><input type="checkbox" value="Apple"> Apple</label>
+        <label><input type="checkbox" value="Dell"> Dell</label>
+        <label><input type="checkbox" value="HP"> HP</label>
+      </div>
+    </div>
+
+    <div class="ap-acc" data-scroll="true" data-filter="subcategory">
+      <button class="ap-acc-head"><span>Series</span><span class="ap-acc-arrow">▾</span></button>
+      <div class="ap-acc-body">
+        <input type="text" class="ap-search" placeholder="Search Series">
+        <div class="ap-scroll-list" id="seriesList"></div>
+      </div>
+    </div>
+
+    <div class="ap-acc" data-scroll="false" data-filter="storage">
+      <button class="ap-acc-head"><span>Storage</span><span class="ap-acc-arrow">▾</span></button>
+      <div class="ap-acc-body" id="storageList"></div>
+    </div>
+
+    <div class="ap-acc" data-scroll="false">
+      <button class="ap-acc-head"><span>Warranty</span><span class="ap-acc-arrow">▾</span></button>
+      <div class="ap-acc-body">
+        <label><input type="checkbox"> 1 Year</label>
+      </div>
+    </div>
+
+    <div class="ap-acc" data-scroll="false">
+      <button class="ap-acc-head"><span>Availability</span><span class="ap-acc-arrow">▾</span></button>
+      <div class="ap-acc-body">
+        <label><input type="checkbox"> In Stock</label>
+        <label><input type="checkbox"> Pre Order</label>
+      </div>
+    </div>
+
+    <div class="ap-acc" data-scroll="false">
+      <button class="ap-acc-head"><span>Discount</span><span class="ap-acc-arrow">▾</span></button>
+      <div class="ap-acc-body">
+        <label><input type="checkbox"> On Sale</label>
+      </div>
+    </div>
+
+   </div>
+   <div class="ap-sidebar-actions">
+     <button class="ap-reset-btn" id="apReset">Reset</button>
+     <button class="ap-apply-btn" id="apApply">Apply Filters</button>
+   </div>
+  </aside>
+
+  <div class="ap-main">
+   <div class="ap-main-scroll">
+    <div class="ap-toolbar">
+      <button class="ap-filter-toggle" id="apFilterToggle">Filters</button>
+      <span class="ap-result-count">Showing all products</span>
+      <select class="ap-sort" id="apSort">
+        <option value="popularity">Sort by: Popularity</option>
+        <option value="low-high">Price: Low to High</option>
+        <option value="high-low">Price: High to Low</option>
+      </select>
+    </div>
+
+    <div class="ap-grid" id="lapGrid"></div>
+   </div>
+  </div>
+</section>
+
+<section class="ap-seo">
+  <h2>Buy Laptops in Bangladesh</h2>
+  <p>Apple Gadgets BD offers MacBook, Dell and HP laptops - Ultrabooks, Gaming Laptops and Business Laptops - with official warranty and EMI up to 36 months. This page and every brand's dedicated laptop page read from the same shared product data, so prices and stock stay consistent everywhere.</p>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="layout.js"></script>
+<script>loadLayout();</script>
+<script src="products-data.js"></script>
+<script src="brand-engine.js"></script>
+<script>
+(function(){
+  var all = window.PRODUCTS.filter(function(p){ return p.category === "Laptops"; });
+  var grid = document.getElementById('lapGrid');
+  var countEl = document.getElementById('lapCount');
+  countEl.textContent = all.length + " Products";
+
+  bxRenderCheckboxGroup(document.getElementById('seriesList'), bxUnique(all, 'subcategory'));
+  bxRenderCheckboxGroup(document.getElementById('storageList'), bxUnique(all, 'storage'));
+
+  bxRenderGrid(grid, all);
+  bxBindCommonAccordionAndSearch();
+  bxBindSort(grid);
+  var refs = bxBindSidebarDrawer();
+
+  function applyFilters(){
+    var brandChecked = Array.prototype.map.call(
+      document.querySelectorAll('.ap-acc[data-filter="brand"] input:checked'), function(cb){ return cb.value; });
+    var seriesChecked = Array.prototype.map.call(
+      document.querySelectorAll('.ap-acc[data-filter="subcategory"] input:checked'), function(cb){ return cb.value; });
+    var storageChecked = Array.prototype.map.call(
+      document.querySelectorAll('.ap-acc[data-filter="storage"] input:checked'), function(cb){ return cb.value; });
+    var minP = parseFloat(document.getElementById('lpMinPrice').value) || 0;
+    var maxP = parseFloat(document.getElementById('lpMaxPrice').value) || Infinity;
+
+    var filtered = all.filter(function(p){
+      if (brandChecked.length && brandChecked.indexOf(p.brand) === -1) return false;
+      if (seriesChecked.length && seriesChecked.indexOf(p.subcategory) === -1) return false;
+      if (storageChecked.length && storageChecked.indexOf(p.storage) === -1) return false;
+      if (p.price < minP || p.price > maxP) return false;
+      return true;
+    });
+    bxRenderGrid(grid, filtered);
+    bxBindSort(grid);
+  }
+
+  document.addEventListener('change', function(e){
+    if (e.target.closest('.ap-acc[data-filter]')) applyFilters();
+  });
+  document.getElementById('lpMinPrice').addEventListener('input', applyFilters);
+  document.getElementById('lpMaxPrice').addEventListener('input', applyFilters);
+  document.getElementById('lpPriceSlider').addEventListener('input', function(){
+    document.getElementById('lpMaxPrice').value = this.value;
+    applyFilters();
+  });
+
+  if (refs.resetBtn) refs.resetBtn.addEventListener('click', function(){
+    document.querySelectorAll('#apSidebar input[type=checkbox]').forEach(function(cb){ cb.checked = false; });
+    document.getElementById('lpMinPrice').value = '';
+    document.getElementById('lpMaxPrice').value = '';
+    document.getElementById('lpPriceSlider').value = 0;
+    bxRenderGrid(grid, all);
+    bxBindSort(grid);
+  });
+})();
+</script>
+</body>
+</html>

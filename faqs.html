@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FAQs - Apple Gadgets BD</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="header-placeholder"></div>
+
+<section class="legal-page">
+  <h1 class="legal-title">Frequently Asked Questions</h1>
+  <p class="legal-sub">Answers to the questions we get asked the most.</p>
+
+  <div class="faq-list">
+    <div class="faq-item open">
+      <button class="faq-q">Is every product genuine and original?<span class="faq-arrow">▾</span></button>
+      <div class="faq-a"><p>Yes, every product we sell is 100% genuine, sourced directly from authorized distributors, and comes with official manufacturer warranty.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Do you offer EMI facility?<span class="faq-arrow">▾</span></button>
+      <div class="faq-a"><p>Yes, we offer EMI up to 36 months on eligible products through partner banks and cards.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">How long does delivery take?<span class="faq-arrow">▾</span></button>
+      <div class="faq-a"><p>Inside Dhaka delivery usually takes 1-2 business days. Outside Dhaka it takes 2-5 business days depending on location.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Can I return a product?<span class="faq-arrow">▾</span></button>
+      <div class="faq-a"><p>Yes, unused products in original packaging can be returned within 7 days. See our <a href="return-policy.html">Return Policy</a> for details.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Do you have physical stores?<span class="faq-arrow">▾</span></button>
+      <div class="faq-a"><p>Yes, visit us at Bashundhara City (Level 5) or Jamuna Future Park to see products in person before buying.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">How can I track my order?<span class="faq-arrow">▾</span></button>
+      <div class="faq-a"><p>Once your order ships, you'll receive a tracking link by SMS and email. You can also check status on our <a href="order-tracking.html">Order Tracking</a> page.</p></div>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="layout.js"></script>
+<script>loadLayout();</script>
+<script>
+(function(){
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    if (item.classList.contains('open')) a.style.maxHeight = a.scrollHeight + 'px';
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.toggle('open');
+      a.style.maxHeight = isOpen ? a.scrollHeight + 'px' : '0px';
+    });
+  });
+})();
+</script>
+</body>
+</html>
