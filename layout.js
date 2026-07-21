@@ -55,7 +55,7 @@ function bindScrollCompactHeader(){
 
 function bindMobileSearchToggle(){
   var searchBar = document.querySelector('.search-bar');
-  var topHeader = document.querySelector('.top-header');
+  var topHeader = document.querySelector('.top-header-inner');
   if (!searchBar || !topHeader) return;
 
   var toggleBtn = document.createElement('button');
